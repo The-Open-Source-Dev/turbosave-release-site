@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">TurboSave logo</title>
+  <desc id="desc">Light green downward arrow on a pure black background.</desc>
+  <rect width="1024" height="1024" fill="#000000"/>
+  <path fill="#B7F34A" d="M430 218q0-14 15-14h134q15 0 15 15v256h113q41 0 13 40L544 693q-32 31-64 0L304 515q-28-40 13-40h113V218Z" transform="translate(0 52)"/>
+</svg>
