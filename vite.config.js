@@ -1,5 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
+import { seoHtml } from './seo.js';
 
 const base = process.env.SITE_BASE || '/';
 const siteUrl = 'https://the-open-source-dev.github.io/turbosave-release-site/';
@@ -17,8 +18,7 @@ export default defineConfig({
       order: 'post',
       handler(html, context) {
         const page = context.path.split('/').pop();
-        const canonical = siteUrl + (page === 'index.html' ? '' : page);
-        return { html, tags: [{ tag: 'link', attrs: { rel: 'canonical', href: canonical }, injectTo: 'head' }] };
+        return seoHtml(html, page, base);
       },
     },
     generateBundle() {
