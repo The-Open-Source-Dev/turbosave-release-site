@@ -70,6 +70,15 @@ export function seoHtml(html, filename, base) {
     ],
   };
   html = html.replace('</head>', [
+    meta('keywords', {
+      'index.html': 'TurboSave, video downloader, audio downloader, free downloader, open source, Windows, Android',
+      'windows.html': 'TurboSave Windows, Windows video downloader, audio downloader, installer, portable EXE',
+      'android.html': 'TurboSave Android, Android video downloader, Open APK, Restricted APK, audio downloader',
+      'supported-sites.html': 'TurboSave supported sites, yt-dlp catalog, supported video sites',
+      'licenses.html': 'TurboSave license, GPL-3.0, open source, third-party notices',
+      'privacy.html': 'TurboSave privacy, website privacy, local storage',
+      'terms.html': 'TurboSave terms of use, software license, download terms',
+    }[key]),
     `<link rel="canonical" href="${canonical}">`,
     meta('og:site_name', 'TurboSave', true), meta('og:type', 'website', true),
     meta('og:title', page.title, true), meta('og:description', page.description, true),
