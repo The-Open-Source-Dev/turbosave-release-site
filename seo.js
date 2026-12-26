@@ -60,6 +60,7 @@ export function seoHtml(html, filename, base) {
   const meta = (name, content, property = false) => `<meta ${property ? 'property' : 'name'}="${name}" content="${escape(content)}">`;
   html = html.replace(/<title>.*?<\/title>/s, `<title>${escape(page.title)}</title>`)
     .replace(/<meta name="description"[^>]*>/, meta('description', page.description));
+  if (!html.includes('name="description"')) html = html.replace('</head>', `${meta('description', page.description)}\n</head>`);
   const schema = {
     '@context': 'https://schema.org',
     '@graph': [
