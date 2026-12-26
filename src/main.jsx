@@ -129,6 +129,31 @@ function Downloads() {
       <DownloadRow Icon={Smartphone} name="Android" details="Android 7+ · ARM and ARM64" version={`Open v${android.version} · Prerelease`}
         url={android.apk} label="Download Open APK" notes={android.notes} alternate={android.restricted} alternateLabel="Restricted APK 1.5.6" />
       </Reveal>
+      <Reveal className="download-guide">
+        <div className="download-guide-heading">
+          <h3>Which file should I choose?</h3>
+          <p>Pick the one that fits your device.</p>
+        </div>
+        <dl className="download-guide-options">
+          <div>
+            <dt><Monitor size={18} aria-hidden="true" />Windows installer <span>Easy choice for PC</span></dt>
+            <dd>For your Windows computer. Open the file and follow the steps to install TurboSave.</dd>
+          </div>
+          <div>
+            <dt><FolderOpen size={18} aria-hidden="true" />Portable .exe</dt>
+            <dd>For your Windows computer too. Open the file to run TurboSave without going through an installer.</dd>
+          </div>
+          <div>
+            <dt><Smartphone size={18} aria-hidden="true" />Open APK</dt>
+            <dd>For your Android phone. An APK is a file that installs an app. This version includes YouTube support.</dd>
+          </div>
+          <div>
+            <dt><Smartphone size={18} aria-hidden="true" />Restricted APK</dt>
+            <dd>For your Android phone too. This version blocks YouTube and known adult sites. Other supported sites still work.</dd>
+          </div>
+        </dl>
+        <p className="download-guide-update">Already have TurboSave on Android? Choose the same version type you installed before: Open or Restricted.</p>
+      </Reveal>
     </section>
   );
 }
