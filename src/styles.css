@@ -303,6 +303,10 @@ p { text-wrap: pretty; }
 .panel-art-phone img { border-width: 5px; border-radius: 1.25rem; transform: rotateY(-14deg) rotateZ(15deg); }
 
 .downloads { padding-block: clamp(2.5rem, 5vw, 4.5rem) 3rem; }
+.secondary-download { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 2.75rem; padding: .625rem 1rem; border: 1px solid var(--muted); border-radius: 99rem; color: var(--ink); background: var(--wash); text-decoration: none; font-size: .875rem; }
+.install-tip, .edition-tip { font-size: .8125rem; line-height: 1.5; color: var(--muted); margin-block: .5rem; max-width: 40ch; }
+.hero-install-tip { flex-basis: 100%; order: 1; }
+.download-actions { gap: .25rem; }
 .download-guide { margin-top: 1.5rem; padding: clamp(1.125rem, 3vw, 2rem); background: var(--wash); border: 1px solid var(--line); border-radius: 1rem; }
 .download-guide-heading h3 { font-size: clamp(1.25rem, 2.5vw, 1.625rem); }
 .download-guide-heading p { margin-top: .375rem; color: var(--muted); }
@@ -317,7 +321,7 @@ p { text-wrap: pretty; }
 .section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .5rem 1rem; padding-block: .5rem 1.5rem; }
 h2 { font-size: clamp(1.875rem, 3.3vw, 3.25rem); font-weight: 710; }
 .section-heading p, .platform p { color: var(--muted); font-size: .9375rem; }
-.download-row { display: grid; grid-template-columns: 1fr .75fr 14rem; align-items: center; gap: .5rem 1.5rem; padding-block: 1.125rem; border-top: 1px solid var(--line); }
+.download-row { display: grid; grid-template-columns: 1fr .7fr minmax(15rem, 1.3fr); align-items: center; gap: .5rem 1.5rem; padding-block: 1.125rem; border-top: 1px solid var(--line); }
 .download-row:last-child { border-bottom: 1px solid var(--line); }
 .platform { display: flex; align-items: center; gap: 1rem; }
 .platform-icon { flex: 0 0 3rem; width: 3rem; height: 3rem; display: grid; place-items: center; background: var(--wash); border-radius: .75rem; }
@@ -325,6 +329,7 @@ h2 { font-size: clamp(1.875rem, 3.3vw, 3.25rem); font-weight: 710; }
 .version { display: block; font: .875rem/1.5 ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
 .download-actions, .release-info { display: flex; flex-direction: column; align-items: flex-start; }
 .download-actions { align-items: flex-end; }
+@media (max-width: 48rem) { .download-row { grid-template-columns: 1fr; } .download-row .download-actions { align-items: flex-start; flex-direction: column; } }
 
 .faq { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(0, 1.4fr); gap: 1.5rem; padding-block: 2.25rem 4rem; }
 .faq details { border-top: 1px solid var(--line); }

@@ -82,6 +82,7 @@ function Action({ children, href, primary = false, Icon = ArrowDownToLine }) {
 }
 
 function Hero() {
+  const androidFirst = useAndroidFirst();
   return (
     <section className="hero shell" aria-labelledby="hero-title">
       <div className="hero-copy">
@@ -89,7 +90,9 @@ function Hero() {
         <Launch delay={0.06}><h1 id="hero-title">Save it<br /><em>for offline.</em></h1></Launch>
         <Launch delay={0.13}><p className="hero-description">TurboSave saves videos and audio to your device. Choose your format, pick a folder, and play your files offline.</p></Launch>
         <Launch className="hero-actions" delay={0.19}>
-          <Action href="#download" primary Icon={ArrowDown}>Get the app</Action>
+          <Action href={androidFirst ? android.apk : windows.installer} primary> {androidFirst ? 'Download Android APK' : 'Download for Windows'}</Action>
+          <p className="install-tip hero-install-tip">{androidFirst ? androidTip : windowsTip}</p>
+          <a href="#download" className="text-link">All download options <ArrowDown size={15} aria-hidden="true" /></a>
           <a href="#walkthrough" className="text-link">See how it works <ArrowDown size={15} aria-hidden="true" /></a>
         </Launch>
       </div>
@@ -98,6 +101,18 @@ function Hero() {
   );
 }
 
+const androidTip = 'Android may ask to allow installs from your browser — tap Settings → Allow';
+const windowsTip = 'Unsigned open-source build — if SmartScreen appears, click More info → Run anyway';
+function useAndroidFirst() {
+  const [mobile, setMobile] = useState(() => matchMedia('(max-width: 767px)').matches);
+  useLayoutEffect(() => {
+    const media = matchMedia('(max-width: 767px)');
+    const update = () => setMobile(media.matches);
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
+  return /Android/i.test(navigator.userAgent) || (mobile && !/Windows/i.test(navigator.userAgent));
+}
 function DownloadRow({ Icon, name, details, version, url, label, notes, alternate, alternateLabel }) {
   return (
     <article className="download-row">
@@ -111,23 +126,26 @@ function DownloadRow({ Icon, name, details, version, url, label, notes, alternat
       </div>
       <div className="download-actions">
         <Action href={url} primary>{label}</Action>
-        <a className="text-link" href={alternate}>{alternateLabel} <ArrowDownToLine size={14} aria-hidden="true" /></a>
+        <p className="install-tip">{name === 'Android' ? androidTip : windowsTip}</p>
+        <a className="secondary-download" href={alternate}>{alternateLabel} <ArrowDownToLine size={14} aria-hidden="true" /></a>
+        {name === 'Android' && <p className="edition-tip">Open includes YouTube; Restricted excludes YouTube and known adult sites.</p>}
       </div>
     </article>
   );
 }
 
 function Downloads() {
+  const androidFirst = useAndroidFirst();
+  const windowsRow = <DownloadRow Icon={Monitor} name="Windows" details="Windows 10 or 11 · x64" version={`v${windows.version}`} url={windows.installer} label="Download installer" notes={windows.notes} alternate={windows.portable} alternateLabel="Portable .exe" />;
+  const androidRow = <DownloadRow Icon={Smartphone} name="Android" details="Android 7+ · ARM and ARM64" version={`v${android.version} · Stable`} url={android.apk} label="Download Open APK" notes={android.notes} alternate={android.restricted} alternateLabel={`Restricted APK ${android.version}`} />;
   return (
     <section className="downloads shell" id="download" aria-labelledby="download-title">
       <Reveal className="section-heading">
         <h2 id="download-title">Downloads</h2>
         <External href={releases} className="text-link">All GitHub releases <ArrowUpRight size={15} aria-hidden="true" /></External>
       </Reveal>
-      <Reveal className="download-list"><DownloadRow Icon={Monitor} name="Windows" details="Windows 10 or 11 · x64" version={`v${windows.version}`}
-        url={windows.installer} label="Download installer" notes={windows.notes} alternate={windows.portable} alternateLabel="Portable .exe" />
-      <DownloadRow Icon={Smartphone} name="Android" details="Android 7+ · ARM and ARM64" version={`Open v${android.version} · Prerelease`}
-        url={android.apk} label="Download Open APK" notes={android.notes} alternate={android.restricted} alternateLabel="Restricted APK 1.5.6" />
+      <Reveal className="download-list">
+        {androidFirst ? <>{androidRow}{windowsRow}</> : <>{windowsRow}{androidRow}</>}
       </Reveal>
       <Reveal className="download-guide">
         <div className="download-guide-heading">
@@ -249,10 +267,14 @@ function PlatformPage({ platform }) {
           </Launch>
           <Launch className="hero-actions" delay={0.19}>
             <Action href={isWindows ? windows.installer : android.apk} primary>{isWindows ? 'Download installer' : 'Download Open APK'}</Action>
-            <a href={isWindows ? windows.portable : android.restricted} className="text-link">{isWindows ? 'Portable .exe' : 'Restricted APK 1.5.6'} <ArrowDownToLine size={15} aria-hidden="true" /></a>
+            <a href={isWindows ? windows.portable : android.restricted} className="secondary-download">{isWindows ? 'Portable .exe' : `Restricted APK ${android.version}`} <ArrowDownToLine size={15} aria-hidden="true" /></a>
           </Launch>
           <p className="platform-requirements">
-            {isWindows ? `Version ${windows.version}` : `Open ${android.version} · Prerelease`}
+            {isWindows ? windowsTip : androidTip}
+          </p>
+          {!isWindows && <p className="edition-tip">Open includes YouTube; Restricted excludes YouTube and known adult sites.</p>}
+          <p className="platform-requirements">
+            {isWindows ? `Version ${windows.version}` : `v${android.version} · Stable`}
             {' · '}<External href={isWindows ? windows.notes : android.notes}>Release notes</External>
           </p>
         </div>

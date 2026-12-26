@@ -36,8 +36,8 @@ export const platformDetails = {
     features: [
       ['Share or paste a link', 'Use Android’s share menu or paste the link on TurboSave’s home screen.'],
       ['Review before saving', 'Pick from the formats and qualities available for that link. Compatible adaptive MP4 transfers require Android 10 or newer.'],
-      ['Local library', 'Find saved media and organize it into playlists in Open 1.5.7.'],
-      ['Download location', 'In Open 1.5.7, choose a writable folder in Android Files under Settings → Downloads.'],
+      ['Local library', 'Find saved media and organize it into playlists in Open.'],
+      ['Download location', 'In Open, choose a writable folder in Android Files under Settings → Downloads.'],
       ['Video Clipper', 'Trim compatible direct MP4 videos on Android 10 or newer.'],
       ['Edition-specific updates', 'From version 1.5.6, check for a newer build of your edition in Settings → About.'],
     ],

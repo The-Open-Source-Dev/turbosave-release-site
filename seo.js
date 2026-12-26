@@ -21,7 +21,7 @@ export const seoPages = {
     title: 'TurboSave for Android — Download Open & Restricted APK',
     description: 'Download TurboSave for Android 7 or later. Compare Open and Restricted APKs, share links to the app, choose formats, and keep saved files on your phone.',
     heading: 'TurboSave for Android',
-    sections: [['Choose Open or Restricted', 'Open includes compatible YouTube links. Restricted excludes YouTube and identified adult sources. When updating, choose the same edition already installed.'], ['Save on your phone', 'Share a link to TurboSave, choose a format, and save the file to your device. Requires Android 7 or later. Open is a prerelease.']],
+    sections: [['Choose Open or Restricted', 'Open includes compatible YouTube links. Restricted excludes YouTube and identified adult sources. When updating, choose the same edition already installed.'], ['Save on your phone', 'Share a link to TurboSave, choose a format, and save the file to your device. Requires Android 7 or later. Both editions are stable v1.5.8.']],
   },
   'supported-sites.html': {
     title: 'TurboSave Supported Sites — Search the yt-dlp Catalog',
