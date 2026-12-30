@@ -1,6 +1,6 @@
 # TurboSave Release Site
 
-The private marketing and release site for TurboSave. It links to the Windows and Android releases hosted in the main TurboSave repository.
+The [TurboSave download site](https://turbosave-app.pages.dev/) links to the Windows and Android releases in the main TurboSave repository.
 
 ## Local development
 
@@ -18,3 +18,7 @@ npm run build
 ```
 
 The Supported Sites page includes the yt-dlp catalog snapshot in `public/data/yt-dlp/` and publisher favicon assets in its `logos` directory.
+
+## Deploy
+
+Build the site, then upload the contents of `dist/` as a production deployment to the `turbosave-app` project in Cloudflare Pages. When using a ZIP file, put `index.html` and the asset directories at the root of the archive.

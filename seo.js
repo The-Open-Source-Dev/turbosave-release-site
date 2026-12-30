@@ -1,6 +1,7 @@
 import { windows, android, repository } from './src/releases.js';
 
-export const siteUrl = 'https://the-open-source-dev.github.io/turbosave-release-site/';
+export const siteUrl = new URL('/', process.env.SITE_URL || 'https://turbosave-app.pages.dev').href;
+export const pagePath = filename => filename === 'index.html' ? '' : filename.replace(/\.html$/, '');
 export const seoPages = {
   'index.html': {
     title: 'TurboSave — Free Video Downloader for Windows & Android',
@@ -51,11 +52,11 @@ export const seoPages = {
 
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('"', '&quot;');
 
-export function seoHtml(html, filename, base) {
+export function seoHtml(html, filename) {
   const key = filename || 'index.html';
   const page = seoPages[key];
   if (!page) return html;
-  const canonical = siteUrl + (key === 'index.html' ? '' : key);
+  const canonical = siteUrl + pagePath(key);
   const image = `${siteUrl}media/windows.webp`;
   const meta = (name, content, property = false) => `<meta ${property ? 'property' : 'name'}="${name}" content="${escape(content)}">`;
   html = html.replace(/<title>.*?<\/title>/s, `<title>${escape(page.title)}</title>`)
@@ -90,7 +91,7 @@ export function seoHtml(html, filename, base) {
     '</head>',
   ].join('\n'));
   // Readable initial content is replaced by the interactive React app on mount.
-  const nav = Object.entries(seoPages).map(([file, data]) => `<a href="${base}${file === 'index.html' ? '' : file}">${escape(data.heading)}</a>`).join(' · ');
+  const nav = Object.entries(seoPages).map(([file, data]) => `<a href="/${file === 'index.html' ? '' : file}">${escape(data.heading)}</a>`).join(' · ');
   const downloads = ['index.html', 'windows.html', 'android.html'].includes(key)
     ? `<section><h2>Get TurboSave</h2><p><a href="${windows.installer}">Windows installer</a> · <a href="${windows.portable}">Portable EXE</a> · <a href="${android.apk}">Android Open APK</a> · <a href="${android.restricted}">Android Restricted APK</a></p></section>` : '';
   const content = `<header class="shell"><nav aria-label="Main navigation">${nav}</nav></header><main id="main" class="shell directory"><h1>${escape(page.heading)}</h1><p>${escape(page.description)}</p>${page.sections.map(([title, text]) => `<section><h2>${escape(title)}</h2><p>${escape(text)}</p></section>`).join('')}${downloads}</main>`;

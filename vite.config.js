@@ -1,28 +1,19 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
-import { seoHtml } from './seo.js';
-
-const base = process.env.SITE_BASE || '/';
-const siteUrl = 'https://the-open-source-dev.github.io/turbosave-release-site/';
+import { pagePath, seoHtml, seoPages, siteUrl } from './seo.js';
 
 export default defineConfig({
-  base,
   plugins: [{
     name: 'release-site-hosting',
-    // JSX uses root-relative links locally. Prefix those links for project Pages.
-    transform(code, id) {
-      if (base === '/' || !id.replaceAll('\\', '/').includes('/src/') || !id.endsWith('.jsx')) return;
-      return code.replace(/(["'`])\/(?=media\/|data\/|licenses\/|[a-z-]+\.html|#|["'`])/g, `$1${base}`);
-    },
     transformIndexHtml: {
       order: 'post',
       handler(html, context) {
         const page = context.path.split('/').pop();
-        return seoHtml(html, page, base);
+        return seoHtml(html, page);
       },
     },
     generateBundle() {
-      const pages = ['', 'windows.html', 'android.html', 'supported-sites.html', 'licenses.html', 'privacy.html', 'terms.html'];
+      const pages = Object.keys(seoPages).map(pagePath);
       this.emitFile({ type: 'asset', fileName: 'sitemap.xml', source: '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + pages.map(page => `<url><loc>${siteUrl}${page}</loc></url>`).join('') + '</urlset>\n' });
       this.emitFile({ type: 'asset', fileName: 'robots.txt', source: `User-agent: *\nAllow: /\nSitemap: ${siteUrl}sitemap.xml\n` });
     },
