@@ -1,14 +1,15 @@
 export const repository = 'https://github.com/The-Open-Source-Dev/TurboSave';
 export const releases = `${repository}/releases`;
 
-const windowsTag = 'desktop-v0.8.3';
+const windowsVersion = '0.8.4';
+const windowsTag = `desktop-v${windowsVersion}`;
 const androidTag = 'android-v1.5.8';
 const asset = (tag, filename) => `${releases}/download/${tag}/${filename}`;
 
 export const windows = {
-  version: '0.8.3',
-  installer: asset(windowsTag, 'TurboSave-Desktop-0.8.3-setup.exe'),
-  portable: asset(windowsTag, 'TurboSave-Desktop-0.8.3-portable.exe'),
+  version: windowsVersion,
+  installer: asset(windowsTag, `TurboSave-Desktop-${windowsVersion}-setup.exe`),
+  portable: asset(windowsTag, `TurboSave-Desktop-${windowsVersion}-portable.exe`),
   notes: `${releases}/tag/${windowsTag}`,
 };
 
